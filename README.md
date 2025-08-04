@@ -20,7 +20,7 @@ A self‑driving car simulation built in JavaScript. It implements:
 
 ## Demo Video
 
-Here’s a walkthrough where I highlight some of my favorite parts of the program:
+Here’s a walkthrough where I highlight some of my favorite parts of the program (Click on Image):
 
 [![Watch the walkthrough](https://img.youtube.com/vi/DF9A-CowS_U/0.jpg)](https://youtu.be/DF9A-CowS_U)
 
