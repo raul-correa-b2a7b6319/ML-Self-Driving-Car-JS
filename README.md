@@ -1,111 +1,54 @@
-# Self-Driving Car JS
+# Self-Driving Car in JavaScript
 
-A self‑driving car simulation built in JavaScript. It implements:
-- **Car mechanics** (acceleration, friction, steering) via `car.js`  
-- **User controls & dummy traffic** via `controls.js` and `road.js`  
-- **Ray‑casting sensors & collision detection** via `sensor.js` and polygon intersection utilities in `utils.js`  
-- **Neural network “brain”** for autonomous driving in `network.js`  
-- **Real‑time visualization** of both the car/world (`main.js`) and the network (`visualizer.js`)  
-- Styling/layout in `index.html` and `style.css` :contentReference[oaicite:0]{index=0}
+A 2D car that learns to drive through traffic with a small neural network, written in plain JavaScript with no libraries.
 
-## Table of Contents
+I built it by following [Radu Mariescu-Istodor's Self-Driving Car course](https://www.youtube.com/playlist?list=PLB0Tybl0UNfYoJE7ZwsBQoDIG4YN9ptyY). The design and code come from the course, and his original is at [gniziemazity/self-driving-car](https://github.com/gniziemazity/self-driving-car).
 
-- [Demo Video](#demo-video)  
-- [Features](#features)  
-- [File Structure](#file-structure)  
-- [Installation](#installation)  
-- [Usage](#usage)  
-- [Contributing](#contributing)  
-- [License](#license)  
+## Demo
 
-## Demo Video
-
-Here’s a walkthrough where I highlight some of my favorite parts of the program (Click on Image):
+In this video I walk through my favorite parts of the program.
 
 [![Watch the walkthrough](https://img.youtube.com/vi/DF9A-CowS_U/0.jpg)](https://youtu.be/DF9A-CowS_U)
 
-## Features
+## How it works
 
-- **Physics‑based Car Mechanics** (`car.js`)  
-  - Implements acceleration, maximum speed, friction, and turning logic.  
-- **Control Schemes** (`controls.js`)  
-  - Keyboard input for manual drive and “dummy” mode for traffic cars.  
-- **Road Generation & Traffic** (`road.js`)  
-  - Draws lanes, borders, and populates dummy cars to navigate around.  
-- **Sensor Simulation** (`sensor.js`)  
-  - Casts rays to measure distance to road edges and other cars.  
-- **Collision Detection & Utilities** (`utils.js`)  
-  - Polygon intersections to detect crashes.  
-- **Neural Network Driver** (`network.js`)  
-  - Feedforward network with configurable layers and genetic‑style mutation.  
-- **Visualization** (`visualizer.js`)  
-  - Renders the network architecture and live weights/biases.  
-- **Main Orchestration** (`main.js`)  
-  - Initializes canvases, loads/saves the best brain, runs the animation loop.  
+1. **Sensing:** the car casts five rays ahead and measures how close the road edges and other cars are.
+2. **Deciding:** those five readings go through a neural network with one hidden layer of six neurons. Its four outputs are forward, left, right and reverse.
+3. **Learning:** there is no training data. Each run makes copies of the best saved network with small random changes, and you keep the one that drives farthest.
 
-## File Structure
+The right side of the screen draws the network live, so you can see which connections fire as the car drives.
 
-```plain
-Self-Driving-Car-JS/
-├── index.html       # Canvas setup & script imports  
-├── style.css        # Basic page styling  
-├── car.js           # Car physics, state, drawing  
-├── controls.js      # Keyboard & dummy control logic  
-├── road.js          # Road layout, lane centers, drawing  
-├── sensor.js        # Ray‑casting sensor class  
-├── network.js       # Neural network & level classes  
-├── utils.js         # Helper functions (e.g. polygon intersection)  
-├── visualizer.js    # Network visualization renderer  
-└── main.js          # Initialization, animation loop, save/discard logic  
-````
+## Run it
 
-([GitHub][1])
+```bash
+git clone https://github.com/raul-correa-b2a7b6319/ML-Self-Driving-Car-JS.git
+cd ML-Self-Driving-Car-JS
+```
 
-## Installation
+Then open `Self-Driving Car Machine Learning/index.html` in your browser. There is nothing to install.
 
-1. **Clone the repo**
+## Train it
 
-   ```bash
-   git clone https://github.com/raul-correa-b2a7b6319/Self-Driving-Car-JS.git
-   cd Self-Driving-Car-JS
-   ```
+1. In `main.js`, change `N` from `1` to `100` to drive 100 cars at once.
+2. Reload the page. When a car does well, press 💾 to save its network in your browser.
+3. Reload again to start from that network, and repeat.
+4. Press 🗑️ to forget the saved network and start over.
 
-2. **Run locally**
-   Open `index.html` directly in your browser, or serve via a simple HTTP server for full functionality (for example with Python):
+To drive with the arrow keys, change `"AI"` to `"KEYS"` in the `generateCars` function in `main.js`.
 
-   ```bash
-   # Python 3
-   python -m http.server 8000
-   # then visit http://localhost:8000
-   ```
+## Files
 
-## Usage
-
-* **Manual Mode**
-
-  * Use arrow keys to drive.
-* **Autonomous Mode**
-
-  * The AI “brain” takes over. It uses sensor readings to decide when to steer, accelerate, or brake.
-* **Save/Load Best Brain**
-
-  * Click the top button to save the current best network to `localStorage`.
-  * Click the bottom button to discard it and start fresh.
-
-## Contributing
-
-Pull requests and issues are welcome. Please:
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Open a pull request detailing your changes.
+| File | What it does |
+| --- | --- |
+| `main.js` | Sets up the road, traffic and cars, and runs the animation |
+| `car.js` | Movement, steering and crash detection |
+| `sensor.js` | The rays that measure distance |
+| `network.js` | The neural network and its random changes |
+| `visualizer.js` | Draws the network |
+| `road.js` | Lanes and borders |
+| `controls.js` | Keyboard, traffic and AI controls |
+| `utils.js` | Shared geometry helpers |
 
 ## License
 
-This project is licensed under the MIT License. Feel free to use and modify it as you see fit.
-
-```
-::contentReference[oaicite:2]{index=2}
-```
-
-[1]: https://github.com/raul-correa-b2a7b6319/Self-Driving-Car-JS/commit/3d286315f6870ad4c29798769f32d289c328a9b0 "Add files via upload · raul-correa-b2a7b6319/Self-Driving-Car-JS@3d28631 · GitHub"
+MIT, copyright Radu Mariescu-Istodor. See [LICENSE](LICENSE).
